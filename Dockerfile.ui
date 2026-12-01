@@ -43,6 +43,10 @@ RUN groupadd --gid 1001 app \
 # Set work directory
 WORKDIR /app
 
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes \
+    && rm -rf /var/lib/apt/lists/*
+
 # ============================================================================
 # Builder Stage - Install dependencies in isolated layer
 # ============================================================================
